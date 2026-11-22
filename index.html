@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2a6b">
+<title>Porta Venezia con il Principe</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#14235e; --deep:#1b2a6b; --blue:#3b8df5; --sky:#9edcff; --ice:#eaf6ff;
+  --pink:#ff6fae; --rose:#ff4f9a; --blush:#ffe3ef;
+  --grad:linear-gradient(120deg,#3b8df5,#ff6fae);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--ice);line-height:1.5;overflow-x:hidden}
+
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#eaf6ff 0%,#fff 45%,#ffe9f3 100%)}
+.bg::before,.bg::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.45;animation:drift 22s ease-in-out infinite alternate}
+.bg::before{background:#9edcff;top:-15vmax;left:-20vmax}
+.bg::after{background:#ffb3d4;bottom:-20vmax;right:-20vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+
+/* una sola schermata alla volta */
+.screen{display:none}
+.screen.on{display:block;animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:40px 18px 0;
+  background:linear-gradient(120deg,#3b8df5,#6fb6ff 35%,#ff8fc2 70%,#ff5fa2);background-size:200% 200%;animation:shift 14s ease infinite}
+@keyframes shift{50%{background-position:100% 50%}}
+.crown{width:64px;height:48px;animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-6px) rotate(4deg)}}
+.hero h1{font-size:clamp(2.3rem,10vw,4.4rem);line-height:.98;letter-spacing:-1px;text-shadow:0 4px 0 #1b2a6b33;margin-top:6px}
+.hero h1 em{font-style:normal;display:block;font-size:.34em;letter-spacing:3px;text-transform:uppercase;opacity:.92;margin-bottom:8px}
+.hero p{max-width:520px;margin:12px auto 0;font-size:1.02rem}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.pill{background:#fff;color:var(--deep);padding:6px 14px;border-radius:99px;font-weight:800;font-size:.82rem;box-shadow:0 4px 0 #1b2a6b22}
+.hero-art{display:block;width:100%;max-width:680px;margin:6px auto 0}
+.cloud{animation:float 8s ease-in-out infinite alternate}
+.cloud:nth-of-type(2){animation-duration:11s;animation-delay:-3s}
+@keyframes float{to{transform:translateX(24px)}}
+.wave{display:block;width:100%;height:50px;margin-top:-2px}
+
+/* barra di avanzamento (non cliccabile) */
+nav{position:sticky;top:0;z-index:20;background:rgba(27,42,107,.93);backdrop-filter:blur(10px);padding:8px 10px 0;box-shadow:0 6px 20px #1b2a6b33}
+.dots{position:relative;display:flex;gap:9px;justify-content:center;overflow-x:auto;padding:4px 4px 9px;scrollbar-width:none;pointer-events:none}
+.dots::-webkit-scrollbar{display:none}
+.dots span{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#ffffff22;
+  transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s}
+.dots span.past{background:#ffffff55}
+.dots span.active{background:var(--grad);transform:scale(1.2);box-shadow:0 0 0 3px #ffffff55}
+.dots span.hl{box-shadow:0 0 0 3px var(--pink),0 0 16px var(--pink)}
+.scrollbar{height:4px;background:#ffffff22;margin:0 -10px}
+.scrollbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9edcff,#ff6fae);transition:width .6s ease}
+
+/* layout */
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px}
+.sec-title{font-size:1.6rem;line-height:1.1;margin-bottom:4px}
+.sec-title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--rose);margin-bottom:6px}
+.card{background:#fff;border-radius:28px;box-shadow:0 14px 34px #3b8df524;padding:18px}
+.lead{font-size:1.02rem;margin:8px 0 14px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d,0ms),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* intro */
+.intro-grid{display:grid;gap:16px;align-items:center}
+@media(min-width:640px){.intro-grid{grid-template-columns:260px 1fr}}
+.rings{width:100%;max-width:300px;margin:0 auto;display:block}
+.rings .ring-out{fill:#ffe3ef;stroke:#ff6fae;stroke-width:3;stroke-dasharray:7 6}
+.rings .ring-in{fill:#fff;stroke:#3b8df5;stroke-width:3}
+.rings .wedge{fill:#ff4f9a;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7}}
+.rings text{font-family:inherit;fill:var(--deep);font-weight:700}
+.schema{font-size:.72rem;opacity:.65;text-align:center;margin-top:4px}
+.times{display:grid;gap:10px}
+.time{display:flex;gap:12px;align-items:flex-start;background:var(--ice);border-radius:18px;padding:10px 12px;font-size:.92rem}
+.time:nth-child(even){background:var(--blush)}
+.time i{font-style:normal;font-size:1.5rem;line-height:1}
+.time b{display:block;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
+.time:nth-child(even) b{color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--grad);color:#fff;padding:6px 12px;border-radius:99px;font-size:.82rem;font-weight:700}
+
+/* traccia */
+.track{margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-radius:24px;padding:16px;background:linear-gradient(120deg,#e4f2ff,#ffe3ef)}
+.vinyl{flex:none;width:92px;height:92px;animation:spin 7s linear infinite;filter:drop-shadow(0 6px 10px #1b2a6b33)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track-txt{flex:1;min-width:180px}
+.track-txt h3{font-size:1.35rem;line-height:1.1}
+.track-txt p{font-size:.88rem;opacity:.85;margin-top:3px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:20px;margin-top:8px}
+.eq i{width:5px;height:100%;border-radius:3px;background:var(--grad);transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}.eq i:nth-child(5){animation-delay:-.45s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.listen{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.listen a{flex:1;min-width:130px;text-align:center;text-decoration:none;font-weight:800;font-size:.88rem;padding:10px 12px;border-radius:14px;background:#fff;color:var(--blue);border:2px solid var(--blue);transition:.25s}
+.listen a:last-child{color:var(--rose);border-color:var(--rose)}
+.listen a:hover{background:var(--grad);color:#fff;border-color:transparent}
+
+/* mappa */
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.map{width:100%;max-width:380px;margin:6px auto 0;display:block}
+.route{fill:none;stroke:url(#rg);stroke-width:7;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.8s ease}
+.in .route{stroke-dashoffset:0}
+.node circle{transition:stroke-width .3s;stroke:#fff;stroke-width:4}
+.node.hl circle{stroke:#ff3f8e;stroke-width:7}
+.nn{fill:#fff;font-weight:800;font-size:15px;text-anchor:middle;pointer-events:none}
+.nl{font-size:13px;font-weight:700;fill:var(--deep);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.threads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.thread{border:2px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-weight:800;font-size:.85rem;padding:6px 14px;border-radius:99px;cursor:pointer;transition:.25s}
+.thread:nth-child(even){border-color:var(--rose);color:var(--rose)}
+.thread.on{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.05)}
+#thinfo{min-height:2.6em;margin-top:10px;font-size:.92rem}
+
+/* tappe */
+.stop{max-width:760px;margin:34px auto;padding:0 16px;--a:#3b8df5;--b:#7cc4ff;--tint:#e9f6ff}
+.stop:nth-child(even){--a:#ff4f9a;--b:#ff9ccb;--tint:#ffe9f3}
+.stop-in{background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px color-mix(in srgb,var(--a) 25%,transparent)}
+.head{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;padding:20px;display:flex;gap:14px;align-items:center}
+.num{flex:none;width:56px;height:56px;border-radius:18px;background:#fff;color:var(--a);display:grid;place-items:center;font-size:1.9rem;font-weight:900;transform:rotate(-6deg);box-shadow:0 5px 0 #0002}
+.title{font-size:1.35rem;line-height:1.1}
+.tag{font-size:.95rem;opacity:.96}
+.loc{display:inline-block;margin-top:7px;background:#ffffff33;padding:3px 11px;border-radius:99px;font-size:.8rem;color:#fff;text-decoration:none;font-weight:700}
+.art{background:var(--tint);padding:12px 20px 0}
+.art svg{width:100%;max-height:170px;display:block}
+.body{padding:16px 18px 20px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:linear-gradient(160deg,var(--tint),#fff);border:2px solid color-mix(in srgb,var(--a) 22%,white);border-radius:18px;padding:10px 6px;text-align:center}
+.stat strong{display:block;font-size:clamp(1.05rem,4.6vw,1.55rem);line-height:1.05;background:linear-gradient(120deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:.72rem;margin-top:3px;opacity:.8;line-height:1.2}
+.band{display:block;width:100%;height:26px;color:var(--a);opacity:.45;margin:14px 0 4px}
+
+.facts{display:grid;gap:10px;margin-top:10px}
+@media(min-width:620px){.facts{grid-template-columns:1fr 1fr}}
+.fact{position:relative;overflow:hidden;background:var(--tint);border-radius:18px;padding:11px 12px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;font-size:.93rem}
+.fact::after{content:"";position:absolute;right:-18px;bottom:-18px;width:62px;height:62px;border-radius:50%;background:color-mix(in srgb,var(--a) 13%,transparent)}
+.fact>*{position:relative;z-index:1}
+.ic{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:1.35rem;box-shadow:0 4px 0 color-mix(in srgb,var(--a) 30%,transparent)}
+.fact b{display:block;font-size:.7rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--a);margin-bottom:1px}
+
+.play{margin-top:12px;display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px 14px;background:linear-gradient(120deg,var(--tint),#fff);border:2px dashed var(--a);font-size:.93rem}
+.pi{font-size:1.9rem;line-height:1}
+.play b{display:block;font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--a)}
+.paid{display:inline-block;margin-top:12px;background:var(--deep);color:#fff;font-size:.74rem;padding:3px 11px;border-radius:99px;font-weight:700}
+.sub{margin-top:14px;border:2px solid color-mix(in srgb,var(--a) 35%,white);border-radius:24px;padding:12px;background:linear-gradient(180deg,#fff,var(--tint))}
+.sub-h{display:flex;gap:10px;align-items:center}
+.sub-h h4{font-size:1.05rem;color:var(--a);line-height:1.15}
+.letter{flex:none;width:36px;height:36px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-weight:900}
+.sub-art{margin-left:auto;flex:none;width:88px;background:#fff;border-radius:16px;padding:4px}
+.sub-art svg{display:block;width:100%;height:60px}
+.loc2{font-size:.8rem;color:var(--ink);opacity:.75}
+.duel{display:flex;gap:10px;margin-top:12px}
+.duel button{flex:1;border:2px solid var(--a);background:#fff;color:var(--a);font:inherit;font-weight:800;padding:11px 6px;border-radius:16px;cursor:pointer;transition:.3s}
+.duel button.on{background:var(--a);color:#fff;transform:scale(1.04)}
+.duel-msg{min-height:1.4em;font-size:.88rem;margin-top:6px;text-align:center}
+
+/* pulsante prossima sezione */
+.next{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:20px;padding:15px 18px;border:0;border-radius:20px;color:#fff;font:inherit;font-weight:800;line-height:1.15;text-align:left;cursor:pointer;
+  background:linear-gradient(120deg,var(--a,#3b8df5),var(--na,#ff4f9a));
+  box-shadow:0 7px 0 color-mix(in srgb,var(--a,#3b8df5) 55%,#1b2a6b);transition:transform .2s,box-shadow .2s}
+.next small{display:block;font-size:.7rem;letter-spacing:1.4px;text-transform:uppercase;opacity:.92;font-weight:700;margin-bottom:2px}
+.next:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--a,#3b8df5) 55%,#1b2a6b)}
+.next .ar{font-size:1.7rem;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(7px)}}
+.wrap .next{margin-top:18px}
+
+/* illustrazioni */
+.cb{fill:#3b8df5}.cp{fill:#ff6fae}.cr{fill:#ff4f9a}.cs{fill:#9edcff}.cw{fill:#fff}.cd{fill:#1b2a6b}.cl{fill:#ffd3e6}.ci{fill:#d6eeff}
+.sp{stroke:#ff6fae;fill:none;stroke-linecap:round}
+.sb{stroke:#3b8df5;fill:none;stroke-linecap:round}
+
+/* finale */
+.layers{display:grid;gap:8px;margin-top:14px}
+.layer{border-radius:16px;padding:11px 16px;color:#fff;font-weight:600;font-size:.93rem;box-shadow:0 5px 0 #1b2a6b22}
+.layer b{display:block;font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;opacity:.9}
+.three{display:grid;gap:10px;margin-top:16px}
+@media(min-width:640px){.three{grid-template-columns:repeat(3,1fr)}}
+.three div{background:#fff;border-radius:20px;padding:14px;font-size:.9rem;box-shadow:0 8px 20px #3b8df51f}
+.three b{display:block;color:var(--rose);margin-bottom:2px}
+.q{margin-top:18px;border-radius:26px;padding:22px 18px;text-align:center;color:#fff;font-weight:700;background:linear-gradient(120deg,#3b8df5,#ff5fa2);background-size:200% 200%;animation:shift 10s ease infinite}
+.q small{display:block;font-weight:500;margin-top:8px;opacity:.95}
+.end{text-align:center;padding:26px 0 40px;font-size:.85rem}
+.end p{opacity:.75}
+.restart{margin-top:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-weight:800;font-size:.82rem;padding:7px 16px;border-radius:99px;cursor:pointer;opacity:.8}
+
+#up{position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:1.3rem;font-weight:900;cursor:pointer;box-shadow:0 8px 20px #ff4f9a55;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s;z-index:30}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="hero" id="hero">
+  <svg class="crown" viewBox="0 0 80 60" aria-hidden="true">
+    <polygon fill="#fff" points="8,50 4,14 24,30 40,6 56,30 76,14 72,50"/>
+    <rect x="8" y="50" width="64" height="7" rx="3" fill="#ffd3e6"/>
+    <circle cx="4" cy="12" r="5" fill="#ff4f9a"/><circle cx="40" cy="5" r="5" fill="#ff4f9a"/><circle cx="76" cy="12" r="5" fill="#ff4f9a"/>
+  </svg>
+  <h1><em>Passeggiata culturale a tappe</em>Porta Venezia<br>con il Principe</h1>
+  <p>Il Principe compie gli anni e, invece di una torta, vi regala due ore di passeggiata. Scarpe comode, naso all'insù.</p>
+  <div class="pills"><span class="pill">8 tappe</span><span class="pill">circa 2 ore</span><span class="pill">offre il festeggiato 🎂</span></div>
+  <svg class="hero-art" id="heroArt" viewBox="0 0 600 190" aria-hidden="true"></svg>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 80 1440 30 V80 H0Z" fill="#eaf6ff"/></svg>
+</header>
+
+<nav>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="scrollbar"><i id="prog"></i></div>
+</nav>
+
+<main>
+  <!-- INTRO -->
+  <section class="wrap screen" id="intro">
+    <div class="kicker rv">Prima di partire</div>
+    <h2 class="sec-title rv">Il quartiere <span>«tra due mura»</span></h2>
+    <p class="lead rv">Porta Venezia è nata come campagna elegante fuori città. È diventata città vera quando la borghesia ha riempito i vuoti con le sue case.</p>
+    <div class="card rv">
+      <div class="intro-grid">
+        <div>
+          <svg class="rings" viewBox="0 0 300 300" role="img" aria-label="Schema delle due cerchie di mura">
+            <circle class="ring-out" cx="150" cy="150" r="130"/>
+            <circle class="ring-in" cx="150" cy="150" r="60"/>
+            <path class="wedge" d="M204.4 124.6 L267.8 95.1 A130 130 0 0 1 267.8 204.9 L204.4 175.4 A60 60 0 0 0 204.4 124.6 Z"/>
+            <circle cx="150" cy="150" r="5" fill="#ff4f9a"/>
+            <text x="150" y="168" text-anchor="middle" font-size="9">Duomo</text>
+            <text x="150" y="112" text-anchor="middle" font-size="9">mura medievali</text>
+            <text x="150" y="14" text-anchor="middle" font-size="10">mura spagnole (Cinquecento)</text>
+            <text transform="translate(55 150) rotate(-90)" text-anchor="middle" font-size="10">orti · conventi · campi</text>
+            <text x="236" y="147" text-anchor="middle" font-size="9" style="fill:#fff">Porta</text>
+            <text x="236" y="159" text-anchor="middle" font-size="9" style="fill:#fff">Venezia</text>
+          </svg>
+          <p class="schema">Schema, non in scala</p>
+        </div>
+        <div class="times">
+          <div class="time"><i>🌾</i><div><b>Per secoli</b>Orti, conventi e campi, attraversati dalla strada verso Venezia e Vienna.</div></div>
+          <div class="time"><i>🏛️</i><div><b>Settecento</b>Con gli Asburgo la nobiltà costruisce palazzi neoclassici con giardini. Da quel verde nascono i Giardini Pubblici.</div></div>
+          <div class="time"><i>🏗️</i><div><b>Fine Ottocento</b>I bastioni non servono più: aree lottizzate per la nuova borghesia. Eclettico, Liberty, Novecento in pochi isolati.</div></div>
+          <div class="time"><i>🌈</i><div><b>Oggi</b>Dopo la guerra molte ville diventano uffici. Oggi è un quartiere vivo e misto: comunità ebraica, eritrea ed etiope, e il Pride parte da qui.</div></div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip">👟 Scarpe comode</span>
+        <span class="chip">🎟 Interni a pagamento: Planetario, Rovati, Villa Necchi</span>
+        <span class="chip">🚪 Androni e giardini privati: si guarda con garbo</span>
+      </div>
+
+      <div class="track">
+        <svg class="vinyl" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8df5"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="58" fill="#14235e"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <circle cx="60" cy="60" r="41" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <circle cx="60" cy="60" r="33" fill="none" stroke="#ffffff22" stroke-width="2"/>
+          <path d="M20 40 A44 44 0 0 1 50 17" stroke="#ffffff66" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="22" fill="url(#vg)"/>
+          <polygon fill="#fff" points="48,60 51,50 56,56 60,47 64,56 69,50 72,60"/>
+          <circle cx="60" cy="60" r="3.5" fill="#14235e"/>
+        </svg>
+        <div class="track-txt">
+          <div class="kicker">🎧 Traccia consigliata</div>
+          <h3>«Il principe»</h3>
+          <p>Claudia Mori. Mettetela nelle cuffie prima di partire: il festeggiato ringrazia.</p>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="listen">
+          <a href="https://open.spotify.com/search/Il%20principe%20Claudia%20Mori" target="_blank" rel="noopener">▶ Cerca su Spotify</a>
+          <a href="https://www.youtube.com/results?search_query=Claudia+Mori+Il+principe" target="_blank" rel="noopener">▶ Cerca su YouTube</a>
+        </div>
+      </div>
+    </div>
+    <button class="next rv" data-go="s1" style="--a:#ff4f9a;--na:#3b8df5"><span><small>Si parte</small>Tappa 1 · Porta Venezia</span><span class="ar">→</span></button>
+  </section>
+
+  <div id="stops"></div>
+
+  <!-- PERCORSO (penultima sezione, sorpresa) -->
+  <section class="wrap screen" id="mappa">
+    <div class="kicker rv">Il percorso</div>
+    <div class="card rv" id="mapcard">
+      <div class="map-head"><h2 class="sec-title">Otto tappe, <span>un filo rosa</span></h2></div>
+      <div id="mapbox"></div>
+      <p class="schema">Schema del percorso, non in scala.</p>
+      <div class="kicker" style="margin-top:14px">Fili rossi: tocca un nome</div>
+      <div class="threads" id="threads"></div>
+      <p id="thinfo"></p>
+    </div>
+    <button class="next rv" data-go="finale" style="--a:#3b8df5;--na:#ff4f9a"><span><small>Ultimo passo</small>Verso il finale</span><span class="ar">→</span></button>
+  </section>
+
+  <!-- FINALE -->
+  <section class="wrap screen" id="finale">
+    <div class="kicker rv">Chiusura</div>
+    <h2 class="sec-title rv">Porta Venezia, <span>un quartiere a strati</span></h2>
+    <p class="lead rv">Siete partiti da una porta che non era una porta e finite davanti a una villa nascosta in un giardino. In mezzo, ogni epoca ha preso quello che c'era prima e ci ha lasciato sopra la sua firma.</p>
+    <div class="layers" id="layers"></div>
+    <div class="three">
+      <div class="rv"><b>Non conserva, trasforma</b>Un palazzo ottocentesco ospita un museo etrusco scavato sotto le fondamenta. Un parco di nobili diventa di tutti.</div>
+      <div class="rv"><b>Generosità privata</b>Un editore regala un planetario, due sorelle donano la villa al FAI, una famiglia apre un museo.</div>
+      <div class="rv"><b>Si lascia trovare</b>Androni, cortili, giardini dietro i cancelli: la bellezza non si mostra, aspetta chi alza lo sguardo.</div>
+    </div>
+    <div class="q rv">🥂 La domanda del Principe: qual è lo strato che vi ha sorpreso di più?
+      <small>Rispondete a voce, davanti a un aperitivo. Offre il festeggiato, a patto che ricordiate il suo compleanno.</small></div>
+    <div class="end">
+      <p>Fatto con 💙💗 per il compleanno del Principe</p>
+      <button class="restart" data-restart>↺ Ricomincia dall'inizio</button>
+    </div>
+  </section>
+</main>
+
+<button id="up" aria-label="Torna su">↑</button>
+
+<script>
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+", Milano");
+
+/* ---------- illustrazioni ---------- */
+const T=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><polygon class="cp" points="0,28 55,0 110,28"/><rect class="cw" x="0" y="28" width="110" height="9"/><rect class="cs" x="8" y="37" width="12" height="52"/><rect class="cs" x="34" y="37" width="12" height="52"/><rect class="cs" x="64" y="37" width="12" height="52"/><rect class="cs" x="90" y="37" width="12" height="52"/><rect class="cb" x="-6" y="89" width="122" height="10" rx="3"/></g>`;
+
+(function hero(){
+  let b='';
+  for(let i=1;i<=9;i++){const t=i/10,u=1-t;
+    const x=u*u*110+2*u*t*300+t*t*490,y=u*u*40+2*u*t*110+t*t*40;
+    b+=`<polygon class="${i%2?'cw':'cr'}" points="${x-10},${y} ${x+10},${y} ${x},${y+22}"/>`;}
+  document.getElementById('heroArt').innerHTML=
+   `<circle class="cl" cx="500" cy="60" r="30"/>
+    <g class="cloud"><ellipse class="cw" cx="90" cy="46" rx="38" ry="13" opacity=".85"/><ellipse class="cw" cx="116" cy="38" rx="24" ry="12" opacity=".85"/></g>
+    <g class="cloud"><ellipse class="cw" cx="470" cy="108" rx="34" ry="11" opacity=".7"/><ellipse class="cw" cx="490" cy="100" rx="20" ry="10" opacity=".7"/></g>
+    <path d="M110 40 Q300 110 490 40" stroke="#fff" stroke-width="3" fill="none"/>${b}
+    ${T(130,72)}${T(360,72)}
+    <circle class="cp" cx="300" cy="150" r="16"/><rect class="cw" x="297" y="140" width="6" height="20" rx="2"/>
+    <rect class="ci" x="0" y="170" width="600" height="20"/>`;
+})();
+
+const ART={
+ 1:`<svg viewBox="0 0 260 130">${T(15,22,.95)}${T(140,22,.95)}<circle class="cp" cx="130" cy="96" r="11"/><rect class="cw" x="128" y="89" width="4" height="14" rx="1"/><rect class="ci" x="0" y="118" width="260" height="12"/></svg>`,
+ 2:(()=>{let t='';const cl=['cs','cp','cw','cl','cs','cb'];
+   for(let r=0;r<5;r++)for(let c=0;c<6;c++)t+=`<rect class="${cl[(r*2+c*3)%6]}" x="${28+c*14.5}" y="${14+r*20}" width="12.5" height="17" rx="3"/>`;
+   let f='';[28,62,96].forEach(y=>{f+=`<circle class="cp" cx="165" cy="${y}" r="10"/><circle class="cp" cx="213" cy="${y}" r="10"/><circle class="cd" cx="162" cy="${y-2}" r="1.8"/><circle class="cd" cx="168" cy="${y-2}" r="1.8"/><circle class="cd" cx="210" cy="${y-2}" r="1.8"/><circle class="cd" cx="216" cy="${y-2}" r="1.8"/><rect class="cb" x="155" y="${y+11}" width="22" height="4" rx="2"/><rect class="cb" x="203" y="${y+11}" width="22" height="4" rx="2"/>`});
+   return `<svg viewBox="0 0 260 130"><rect class="cd" x="25" y="10" width="92" height="108" rx="6"/>${t}<rect class="cl" x="143" y="10" width="92" height="108" rx="6"/>${f}<rect class="cw" x="182" y="20" width="14" height="30" rx="7"/><rect class="cw" x="182" y="70" width="14" height="30" rx="7"/></svg>`})(),
+ 3:`<svg viewBox="0 0 260 130"><circle class="cp" cx="28" cy="92" r="20"/><circle class="cp" cx="235" cy="92" r="20"/><rect class="cb" x="54" y="100" width="152" height="9" rx="3"/><rect class="cs" x="64" y="64" width="132" height="36"/><path class="cb" d="M70 64 A60 60 0 0 1 190 64 Z"/><rect class="cd" x="126" y="6" width="8" height="12"/><g class="cw"><circle cx="110" cy="34" r="2.5"/><circle cx="150" cy="30" r="2.5"/><circle cx="130" cy="46" r="2"/><circle cx="96" cy="52" r="2"/><circle cx="164" cy="52" r="2"/></g><rect class="cw" x="74" y="68" width="8" height="32"/><rect class="cw" x="96" y="68" width="8" height="32"/><rect class="cw" x="156" y="68" width="8" height="32"/><rect class="cw" x="178" y="68" width="8" height="32"/><rect class="ci" x="0" y="116" width="260" height="14"/></svg>`,
+ 4:`<svg viewBox="0 0 260 130"><rect class="cs" x="55" y="6" width="150" height="52" rx="4"/><g class="cw"><rect x="68" y="16" width="18" height="26" rx="3"/><rect x="98" y="16" width="18" height="26" rx="3"/><rect x="144" y="16" width="18" height="26" rx="3"/><rect x="174" y="16" width="18" height="26" rx="3"/></g><rect class="cb" x="15" y="58" width="230" height="8"/><rect class="cd" x="15" y="66" width="230" height="58" rx="6"/><path class="cp" d="M40 120 V100 A22 22 0 0 1 84 100 V120Z"/><path class="cl" d="M108 120 V100 A22 22 0 0 1 152 100 V120Z"/><path class="cp" d="M176 120 V100 A22 22 0 0 1 220 100 V120Z"/></svg>`,
+ 5:`<svg viewBox="0 0 260 130"><polygon class="cp" points="82,36 130,10 178,36"/><rect class="cl" x="58" y="36" width="144" height="58"/><rect class="cs" x="98" y="36" width="10" height="58"/><rect class="cs" x="118" y="36" width="10" height="58"/><rect class="cs" x="138" y="36" width="10" height="58"/><rect class="cs" x="158" y="36" width="10" height="58"/><g class="cb"><rect x="66" y="52" width="14" height="22" rx="3"/><rect x="180" y="52" width="14" height="22" rx="3"/></g><rect class="cd" x="50" y="94" width="160" height="7" rx="3"/><ellipse class="cs" cx="130" cy="114" rx="96" ry="11"/><path d="M90 114 q10 -6 20 0 t20 0 t20 0 t20 0" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`,
+ 6:`<svg viewBox="0 0 260 130"><rect class="cs" x="30" y="8" width="200" height="114" rx="6"/><g class="cw"><rect x="44" y="22" width="22" height="26" rx="3"/><rect x="44" y="62" width="22" height="26" rx="3"/><rect x="194" y="22" width="22" height="26" rx="3"/><rect x="194" y="62" width="22" height="26" rx="3"/></g><path class="cd" d="M92 122 V62 A38 38 0 0 1 168 62 V122Z"/><path class="cb" d="M104 122 V64 A26 26 0 0 1 156 64 V122Z"/><path class="sp" stroke-width="4" d="M76 96 q-10 -16 0 -32"/><path class="sp" stroke-width="4" d="M62 106 q-18 -26 0 -52" opacity=".6"/><path class="sp" stroke-width="4" d="M184 96 q10 -16 0 -32"/><path class="sp" stroke-width="4" d="M198 106 q18 -26 0 -52" opacity=".6"/></svg>`,
+ 7:`<svg viewBox="0 0 260 130"><path class="sp" stroke-width="9" d="M78 58 C108 42 92 22 112 18"/><circle class="cp" cx="114" cy="17" r="8"/><polygon class="cd" points="120,14 136,22 120,24"/><ellipse class="cp" cx="62" cy="68" rx="32" ry="20"/><path class="cl" d="M44 64 q18 -14 36 2 q-18 14 -36 -2z"/><path class="sp" stroke-width="3.5" d="M60 86 V118 M72 86 V112 l10 6"/><path class="sb" stroke-width="9" d="M190 26 C228 18 238 70 210 84 C198 90 202 104 190 108"/><path class="sb" stroke-width="5" d="M196 42 C214 42 218 62 204 68"/><rect class="ci" x="0" y="120" width="260" height="10"/></svg>`,
+ 8:(()=>{let iv='';const pts=[[58,40],[72,52],[60,70],[78,86],[66,98],[96,44],[112,60],[100,80],[124,92],[140,50],[150,70],[136,84],[158,100],[56,88],[104,102],[88,64],[130,38],[160,42]];
+   pts.forEach(([x,y],i)=>iv+=`<circle class="${i%3?'cb':'cp'}" cx="${x+10}" cy="${y}" r="${i%4?9:7}"/>`);
+   return `<svg viewBox="0 0 260 130"><rect class="cs" x="50" y="30" width="130" height="82" rx="4"/><rect class="cd" x="44" y="24" width="142" height="9" rx="3"/>${iv}<rect class="cw" x="104" y="68" width="22" height="44" rx="3"/><rect class="cb" x="196" y="86" width="54" height="26" rx="8"/><path d="M204 99 q6 -6 12 0 t12 0 t12 0" stroke="#fff" stroke-width="2.5" fill="none"/></svg>`})()
+};
+
+const SUBART={
+ "7A":`<svg viewBox="0 0 110 70"><rect class="cd" x="14" y="26" width="82" height="40" rx="3"/><rect class="cd" x="14" y="16" width="14" height="10"/><rect class="cd" x="48" y="10" width="14" height="16"/><rect class="cd" x="82" y="16" width="14" height="10"/><polygon class="cp" points="48,10 55,0 62,10"/><path class="cw" d="M24 66V46a8 8 0 0 1 16 0v20zM47 66V44a8 8 0 0 1 16 0v22zM70 66V46a8 8 0 0 1 16 0v20z" opacity=".92"/><circle class="cp" cx="55" cy="34" r="4"/></svg>`,
+ "7B":`<svg viewBox="26 0 120 125"><path class="sp" stroke-width="9" d="M78 58 C108 42 92 22 112 18"/><circle class="cp" cx="114" cy="17" r="8"/><polygon class="cd" points="120,14 136,22 120,24"/><ellipse class="cp" cx="62" cy="68" rx="32" ry="20"/><path class="cl" d="M44 64 q18 -14 36 2 q-18 14 -36 -2z"/><path class="sp" stroke-width="3.5" d="M60 86 V118 M72 86 V112 l10 6"/></svg>`,
+ "7C":`<svg viewBox="176 10 70 105"><path class="sb" stroke-width="9" d="M190 26 C228 18 238 70 210 84 C198 90 202 104 190 108"/><path class="sb" stroke-width="5" d="M196 42 C214 42 218 62 204 68"/></svg>`,
+ "8A":`<svg viewBox="0 0 110 70"><rect class="cb" x="10" y="30" width="34" height="36" rx="2"/><rect class="cp" x="36" y="14" width="30" height="52" rx="2"/><rect class="cd" x="60" y="34" width="38" height="32" rx="2"/><rect class="cs" x="16" y="38" width="8" height="10"/><rect class="cw" x="44" y="22" width="8" height="10"/><rect class="cw" x="44" y="42" width="8" height="10"/><rect class="cp" x="70" y="42" width="10" height="10"/><rect class="cs" x="84" y="42" width="8" height="10"/><rect class="cr" x="46" y="6" width="10" height="8"/></svg>`,
+ "8B":(()=>{let d='';[[28,32],[40,28],[54,34],[68,28],[82,34],[30,46],[44,44],[58,48],[72,44],[84,50],[26,58],[40,60],[54,58],[68,60],[82,60]].forEach(([x,y],i)=>d+=`<circle class="${i%3?'cs':'cb'}" cx="${x}" cy="${y}" r="6"/>`);
+   return `<svg viewBox="0 0 110 70"><rect class="cl" x="18" y="22" width="74" height="44" rx="3"/><polygon class="cd" points="12,22 55,4 98,22"/>${d}<rect class="cd" x="48" y="48" width="14" height="18" rx="2"/></svg>`})(),
+ "8C":`<svg viewBox="0 0 110 70"><rect class="cs" x="10" y="12" width="64" height="34" rx="3"/><rect class="cw" x="16" y="20" width="12" height="14" rx="2"/><rect class="cw" x="36" y="20" width="12" height="14" rx="2"/><rect class="cw" x="56" y="20" width="12" height="14" rx="2"/><rect class="cd" x="6" y="46" width="72" height="5" rx="2"/><rect class="cb" x="40" y="54" width="62" height="12" rx="6"/><path d="M48 60q4-4 8 0t8 0t8 0t8 0" stroke="#fff" stroke-width="2" fill="none"/></svg>`
+};
+
+const MOTIF={
+ 1:`<circle cx="13" cy="13" r="6" fill="currentColor"/><circle cx="13" cy="13" r="2.5" fill="#fff"/>`,
+ 2:`<rect x="5" y="5" width="16" height="16" rx="4" fill="currentColor"/><rect x="10" y="10" width="6" height="6" rx="1.5" fill="#fff"/>`,
+ 3:`<polygon points="13,3 15.8,10 23,10.6 17.5,15.4 19.2,23 13,19 6.8,23 8.5,15.4 3,10.6 10.2,10" fill="currentColor"/>`,
+ 4:`<path d="M5 23V13a8 8 0 0 1 16 0v10z" fill="currentColor"/>`,
+ 5:`<path d="M0 13q6.5-9 13 0t13 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ 6:`<polygon points="13,3 23,13 13,23 3,13" fill="currentColor"/><polygon points="13,9 17,13 13,17 9,13" fill="#fff"/>`,
+ 7:`<path d="M13 22C3 14 4 6 9 6c2 0 3 1 4 3 1-2 2-3 4-3 5 0 6 8-4 16z" fill="currentColor"/>`,
+ 8:`<path d="M5 21C5 10 12 5 22 5c0 10-5 17-17 16z" fill="currentColor"/>`
+};
+let bid=0;
+const band=n=>{const id="bp"+(++bid);return `<svg class="band" height="26" aria-hidden="true"><defs><pattern id="${id}" width="26" height="26" patternUnits="userSpaceOnUse">${MOTIF[n]}</pattern></defs><rect width="100%" height="26" fill="url(#${id})"/></svg>`};
+
+/* ---------- contenuti ---------- */
+const STOPS=[
+{n:1,t:"Porta Venezia",tag:"La porta che era un ufficio tasse",place:"Piazza Oberdan",q:"Piazza Oberdan",th:["Portaluppi"],
+ stats:[["2","caselli gemelli"],["1926","Albergo Diurno"],["1","chiesa del Lazzaretto"]],
+ facts:[
+  ["🏛️","Cos'è","Due caselli neoclassici gemelli: qui si pagava il dazio su vino, legna e cibo. Una porta contro chi non voleva pagare, non contro gli eserciti."],
+  ["🏷️","Il nome","Da Porta Orientale a «Venezia» dopo l'Unità, con il Veneto ancora austriaco: un gesto politico, quasi una promessa."],
+  ["🕯️","La piazza","Intitolata a Guglielmo Oberdan, irredentista triestino impiccato dagli austriaci nel 1882."],
+  ["🌳","Alle spalle","I bastioni: ultimo resto delle mura spagnole, poi trasformate in viali alberati."],
+  ["📖","Lazzaretto","Quello dei Promessi sposi, demolito per far posto alle case della borghesia. Resta San Carlo al Lazzaretto, in fondo a via Lazzaretto."],
+  ["🛁","Sotto i piedi","Albergo Diurno Venezia (Portaluppi, 1926): bagni, barbiere e telegrafo per i viaggiatori."]],
+ play:["Gioco","Notate la scultura di Neminem Zerum, artista misterioso che comunica solo sui social: un cuore stampato in 3D con dettagli anatomici realistici. A cosa vi fa pensare? Il Principe accetta anche risposte romantiche.","💘"]},
+{n:2,t:"Le «sorelle» di via Malpighi",tag:"Facciate-pubblicità",place:"Via Malpighi 3 e 12",q:"Via Malpighi 3",th:["Mazzucotelli"],
+ stats:[["170 m²","di ceramiche dipinte"],["1903–05","Casa Galimberti"],["2022","restauro di Guazzoni"]],
+ facts:[
+  ["🎨","Casa Galimberti · n. 3","1903-05. Oltre 170 m² di ceramiche dipinte (G. B. Bossi), figure sensuali, colori accesi e ferri battuti. Già con ascensore e riscaldamento centrale."],
+  ["🗿","Casa Guazzoni · n. 12","1904-06 circa. Meno colore, più rilievo: mascheroni e putti in cemento. Cancello e scala di Mazzucotelli."],
+  ["📣","Il trucco","I committenti costruivano case per mestiere: la facciata era la loro pubblicità."],
+  ["🔗","Filo con la tappa 1","I Galimberti sono quelli che demolirono il Lazzaretto: prima abbattono, poi costruiscono accanto."],
+  ["👀","Sbirciate","Se il portone di Guazzoni è aperto: affreschi di Paolo Sala."]],
+ play:["Il duello","Galimberti è la pittura sul muro, Guazzoni la scultura sul muro. Votate la vostra preferita: il Principe non si offende.","🆚"],duel:true},
+{n:3,t:"Giardini Pubblici e Planetario",tag:"Un parco nato da una decisione politica",place:"Corso Venezia, ingresso dei giardini",q:"Giardini Pubblici Indro Montanelli",th:["Portaluppi"],
+ stats:[["1782–86","il parco di Piermarini"],["19,6 m","cupola del Planetario"],["300+","posti a sedere"]],
+ facts:[
+  ["🌳","Il parco","Il primo grande parco pubblico di Milano: Piermarini (quello della Scala), 1782-86, su orti di conventi chiusi dagli Asburgo."],
+  ["🎭","Due anime","All'origine alla francese, ordinato e geometrico; nell'Ottocento all'inglese, con laghetto e collinette."],
+  ["✨","Planetario","Dono dell'editore Ulrico Hoepli, inaugurato il 20 maggio 1930. Portaluppi: fuori un tempietto ottagonale, dentro una sala circolare."],
+  ["📐","Numeri","Cupola di 19,6 m, oltre 300 posti, proiettore Zeiss IV del 1968."],
+  ["🌆","Da cercare","Alla base della cupola corre lo skyline di Milano com'era nel 1930."],
+  ["🦁","Curiosità","Fino al 1992 qui c'era lo zoo. Dal 2002 il parco porta il nome di Indro Montanelli."]],
+ play:["Il Principe approva","Un editore di manuali tecnici che regala alla città un posto per guardare le stelle.","🌟"],paid:"Interno del Planetario a pagamento"},
+{n:4,t:"Fondazione Rovati",tag:"Un palazzo, quattro vite",place:"Corso Venezia 52",q:"Corso Venezia 52",th:[],
+ stats:[["1871","il palazzo"],["2015","arrivano i Rovati"],["4","vite in un edificio"]],
+ facts:[
+  ["🧱","Costruito","Nel 1871. Passò (si dice) dai principi di Piombino ai Bocconi, dei primi grandi magazzini e dell'università, e poi ai Rizzoli."],
+  ["🔨","Dopo il 1943","Bombardato, ritoccato negli anni Sessanta da Ferdinando Reggiori."],
+  ["🏺","Oggi","Dal 2015 dei Rovati, famiglia della farmaceutica: museo di arte etrusca, progetto di Mario Cucinella."],
+  ["🕳️","Colpo di scena","Le gallerie sono sotto terra, rivestite di pietra. Per scavarle il palazzo è rimasto sospeso su fondazioni temporanee."],
+  ["🎬","Aneddoto","Angelo Rizzoli avrebbe voluto un cinema proprio nel sottosuolo."]],
+ play:["Immaginate","Gli Etruschi stanno sotto, l'Ottocento sopra, e nessuno litiga.","🏺"],paid:"Museo a pagamento: tornate a visitarlo"},
+{n:5,t:"Villa Reale e Museo di Storia Naturale",tag:"Dove anche il potere finisce in museo",place:"Via Palestro 16",q:"Villa Reale Via Palestro 16",th:[],
+ stats:[["1790–96","Villa Reale"],["1921","nasce la GAM"],["~100","diorami al Museo"]],
+ facts:[
+  ["👑","Villa Reale · 1790-96","Di Leopoldo Pollack per il conte Belgiojoso. Poi Murat, Napoleone («Villa Bonaparte»), il viceré Eugenio di Beauharnais e Radetzky, che qui visse e morì."],
+  ["🖼️","Dal 1921","È la GAM, Galleria d'Arte Moderna. A Milano anche il potere finisce in museo."],
+  ["🗣️","Leggenda","Napoleone, a Sant'Elena, avrebbe rimpianto «la mia Villa Belgiojoso». Non è certo, ma è troppo bello per toglierlo."],
+  ["🌿","Giardino","Sul retro, all'inglese, con lago artificiale, disegnato da Pollack. Da vedere."],
+  ["🏗️","PAC","Padiglione del 1955 dove c'erano le scuderie bombardate. Fu distrutto dall'attentato del 1993."],
+  ["🦴","Sguardo all'indietro","Museo di Storia Naturale: neogotico in mattoni rossi, di Giovanni Ceruti (dal 1888, inaugurato nel 1893). Primo edificio museale italiano costruito apposta. Dentro, circa cento diorami."]]},
+{n:6,t:"L'arco di Portaluppi",tag:"Il Quadrilatero del Silenzio",place:"Corso Venezia, davanti all'arco",q:"Quadrilatero del Silenzio",th:["Portaluppi"],
+ stats:[["1926–30","l'arco di Portaluppi"],["4","vie di confine"],["1","porta tra due mondi"]],
+ facts:[
+  ["🚪","L'arco","Palazzo della Società Buonarroti-Carpaccio-Giotto, Portaluppi, 1926-30: una porta tra due mondi."],
+  ["🤫","Il nome","«Del Silenzio» per contrasto con il Quadrilatero della Moda, dall'altra parte di corso Venezia."],
+  ["🗺️","Confini","Vie Serbelloni, Mozart, Cappuccini, Vivaio."],
+  ["✍️","Chi ci veniva","Quartiere chic già sotto gli Austriaci, amato da Manzoni e Stendhal."],
+  ["🌹","Piazza Duse","Si arriva da via Salvini: rose bianche e facciate Liberty, una piazza da salotto più che da monumenti."],
+  ["🧵","Filo rosso","Planetario, arco, Villa Necchi: Portaluppi vi segue come un buon amico, o un creditore elegante."]],
+ play:["Prova pratica","Passate sotto l'arco e ascoltate: il traffico si attutisce. Il Principe garantisce che non è un effetto speciale.","🤫"]},
+{n:7,t:"Tre storie in pochi passi",tag:"Liberty, fenicotteri e un orecchio",place:"Via Cappuccini e via Serbelloni",q:"Via Cappuccini 8",th:["Wildt","Mazzucotelli","Andreani"],
+ stats:[["1911–13","Berri Meregalli"],["1930","l'orecchio di Wildt"],["rosa","grazie ai crostacei"]],
+ lead:"Il quartiere si racconta dai dettagli: un androne scolpito, un giardino con animali esotici, un citofono a forma di orecchio.",
+ subs:[
+  {l:"A",t:"Palazzo Berri Meregalli",a:"Via Cappuccini 8",q:"Via Cappuccini 8",facts:[
+    ["🏰","Chi","Giulio Ulisse Arata, 1911-13, per Nebo Berri e Innocente Meregalli: romanico, gotico e Liberty frullati con libertà teatrale."],
+    ["🐉","Da cercare","Un bestiario di putti, figure e animali fantastici: sembra guardarvi mentre lo guardate."],
+    ["🌱","Perché «Cappuccini»","Sorge su parte degli orti del convento dei Cappuccini."],
+    ["🕊️","Androne","Se il portone è aperto: la Vittoria Alata di Adolfo Wildt (1918-19), in marmo dorato, e ferri di Mazzucotelli."]]},
+  {l:"B",t:"Villa Invernizzi",a:"Via Cappuccini 7",q:"Via Cappuccini 7",facts:[
+    ["🦩","Fenicotteri rosa","In pieno centro, dietro il cancello. La villa era di Romeo Invernizzi, il re dei formaggini Mio."],
+    ["💬","Leggenda","Compromesso coniugale: lui voleva la campagna, lei la città. Non documentata, ma il Principe la trova adorabile."],
+    ["🌍","Fatti","Vengono da Cile e Africa; un custode cura la dieta (i crostacei fanno il rosa)."],
+    ["📜","Per testamento","Restano per volontà testamentaria: la Fondazione Invernizzi deve prendersi cura di loro."]],
+   play:["Regola","Non si visita: si guarda dal cancello, in fila e con garbo.","🧐"]},
+  {l:"C",t:"Ca' de l'Oreggia",a:"Palazzo Sola Busca, via Serbelloni 10",q:"Via Serbelloni 10",facts:[
+    ["👂","Da cercare","Un orecchio di bronzo vicino al portone: era un citofono, forse il primo di Milano. Opera di Adolfo Wildt (1930)."],
+    ["🏛️","Il palazzo","Aldo Andreani, 1924-27: angolo convesso-concavo e pietra lasciata in parte grezza di proposito."]],
+   play:["Rito","Sussurrate un desiderio all'orecchio e si avvera. Funziona meglio se non lo dite a nessuno. Il Principe ha già dato.","🤐"]}]},
+{n:8,t:"Il gran finale",tag:"Da giardino nobiliare a quartiere",place:"Via Melegari e via Mozart",q:"Via Mozart 14",th:["Portaluppi","Wildt","Andreani"],
+ stats:[["1932–35","Villa Necchi"],["2001","il dono al FAI"],["2008","casa-museo"]],
+ lead:"Un solo racconto: un giardino nobiliare trasformato in quartiere. Andreani lo lottizza, Portaluppi ne raccoglie l'eredità.",
+ subs:[
+  {l:"A",t:"Palazzo Fidia",a:"Via Melegari 2 / via Mozart 11",q:"Via Melegari 2",facts:[
+    ["🧱","Stile","Aldo Andreani, anni Trenta: volumi irregolari, sporgenze, mattoni. La stampa dell'epoca lo chiamò «sarabanda»."],
+    ["🌱","Nascita","Sul giardino di Palazzo Sola Busca, ex Serbelloni: nel 1924 Andreani fece un piano di edificazione per l'area."],
+    ["🏷️","Il nome","Dalla società proprietaria, l'Immobiliare Fidia."],
+    ["🎓","Curiosità","Andreani studiò scultura a Brera con Wildt: lo scultore ha formato l'architetto, e si vede."]]},
+  {l:"B",t:"Villa Mozart (Villa Zanoletti)",a:"Via Mozart 9",q:"Via Mozart 9",facts:[
+    ["🌿","Cos'è","Quasi sommersa dai rampicanti: c'è chi la chiama «il vero Bosco Verticale di Milano». Esagerato, ma l'idea c'è."],
+    ["📐","Il piano","Parte del piano di Andreani: due ville simmetriche come quinta teatrale, che salvò oltre metà del giardino."],
+    ["🤝","Quattro mani","Secondo la scheda regionale, la completò Portaluppi."]]},
+  {l:"C",t:"Villa Necchi Campiglio",a:"Via Mozart 14",q:"Villa Necchi Campiglio Milano",facts:[
+    ["👁️","Da qui si vede poco","Ed è voluto: la villa si lascia scoprire solo a chi entra."],
+    ["👭","Chi","Le sorelle Nedda e Gigina Necchi con Angelo Campiglio. Portaluppi, cantiere 1932-35."],
+    ["🏊","Novità","Ascensore, tunnel di servizio, piscina riscaldata (considerata la prima privata in città)."],
+    ["🏠","Oggi","Donata al FAI nel 2001, casa-museo dal 2008."],
+    ["🖼️","Dentro","Collezioni Claudia Gian Ferrari (Sironi, De Chirico, Martini, di nuovo Wildt) e de' Micheli (arti decorative del Settecento)."],
+    ["🎬","Cinema","Set di «Io sono l'amore» (2009), con Tilda Swinton."]],
+   play:["Il Principe consiglia","Tornate a visitarla dentro, a pagamento.","🎟️"],paid:"Visita interna a pagamento (FAI): controllate orari"}]}
+];
+
+const SHORT=["Porta Venezia","Via Malpighi","Giardini e Planetario","Fondazione Rovati","Villa Reale","L'arco di Portaluppi","Tre storie","Il gran finale"];
+const THREADS={
+ Portaluppi:"Albergo Diurno, Planetario, arco, Villa Mozart (la completa) e Villa Necchi: ci accompagna per tutto il tour.",
+ Wildt:"Vittoria Alata, orecchio-citofono, maestro di Andreani e presente nelle collezioni di Villa Necchi.",
+ Mazzucotelli:"Il fabbro-artista del Liberty milanese: cancello di Casa Guazzoni e ferri di Berri Meregalli.",
+ Andreani:"Ca' de l'Oreggia, Palazzo Fidia e il piano da cui nasce Villa Mozart."
+};
+
+/* ---------- costruzione ---------- */
+const factsH=a=>`<div class="facts">${a.map(([i,k,v])=>`<div class="fact rv"><div class="ic">${i}</div><div><b>${k}</b><span>${v}</span></div></div>`).join("")}</div>`;
+const playH=p=>p?`<div class="play rv"><span class="pi">${p[2]||"💡"}</span><div><b>${p[0]}</b>${p[1]}</div></div>`:"";
+const statsH=a=>a?`<div class="stats">${a.map(([x,y],i)=>`<div class="stat rv" style="--d:${i*90}ms"><strong>${x}</strong><span>${y}</span></div>`).join("")}</div>`:"";
+const stopsEl=document.getElementById("stops"),dotsEl=document.getElementById("dots");
+
+STOPS.forEach(s=>{
+  const subs=(s.subs||[]).map(b=>`<div class="sub rv"><div class="sub-h"><div class="letter">${b.l}</div><div><h4>${b.t}</h4><a class="loc2" href="${maps(b.q)}" target="_blank" rel="noopener">📍 ${b.a}</a></div><div class="sub-art">${SUBART[s.n+b.l]}</div></div>${factsH(b.facts)}${playH(b.play)}${b.paid?`<span class="paid">${b.paid}</span>`:""}</div>`).join("");
+  const nxt=STOPS[s.n];
+  const na=s.n%2?"#ff4f9a":"#3b8df5";
+  const nextBtn=nxt
+    ?`<button class="next rv" data-go="s${nxt.n}" style="--na:${na}"><span><small>Prossima tappa · ${nxt.n}</small>${nxt.t}</span><span class="ar">→</span></button>`
+    :`<button class="next rv" data-go="mappa" style="--na:${na}"><span><small>Ultimo passo</small>Una sorpresa vi aspetta</span><span class="ar">→</span></button>`;
+  stopsEl.insertAdjacentHTML("beforeend",`
+  <section class="stop screen" id="s${s.n}" data-n="${s.n}">
+    <div class="stop-in rv">
+      <div class="head"><div class="num">${s.n}</div><div><h3 class="title">${s.t}</h3><div class="tag">${s.tag}</div><a class="loc" href="${maps(s.q)}" target="_blank" rel="noopener">📍 ${s.place}</a></div></div>
+      <div class="art">${ART[s.n]}</div>
+      <div class="body">
+        ${statsH(s.stats)}
+        ${band(s.n)}
+        ${s.lead?`<p class="rv">${s.lead}</p>`:""}
+        ${s.facts?factsH(s.facts):""}
+        ${playH(s.play)}
+        ${s.duel?`<div class="duel rv"><button data-v="g">🎨 Galimberti</button><button data-v="z">🗿 Guazzoni</button></div><p class="duel-msg" id="duelmsg"></p>`:""}
+        ${s.paid?`<span class="paid">${s.paid}</span>`:""}
+        ${subs}
+        ${band(s.n)}
+        ${nextBtn}
+      </div>
+    </div>
+  </section>`);
+  dotsEl.insertAdjacentHTML("beforeend",`<span id="d${s.n}" data-n="${s.n}">${s.n}</span>`);
+});
+
+/* mappa */
+function smooth(p){let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+  d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}return d}
+const P=[[70,40],[275,100],[85,175],[275,250],[90,325],[280,400],[90,475],[270,545]];
+document.getElementById("mapbox").innerHTML=`<div class="rv"><svg class="map" viewBox="0 0 360 590">
+  <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8df5"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs>
+  <path id="rp" class="route" pathLength="1" d="${smooth(P)}"/>
+  <circle r="8" fill="#fff" stroke="#1b2a6b" stroke-width="3"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#rp"/></animateMotion></circle>
+  ${P.map(([x,y],i)=>{const left=x<150;return `<g class="node" id="mn${i+1}"><circle cx="${x}" cy="${y}" r="19" style="fill:${i%2?'#ff4f9a':'#3b8df5'}"/><text class="nn" x="${x}" y="${y+5}">${i+1}</text><text class="nl" x="${left?x+27:x-27}" y="${y+5}" text-anchor="${left?'start':'end'}">${SHORT[i]}</text></g>`}).join("")}
+</svg></div>`;
+
+/* fili rossi */
+const thEl=document.getElementById("threads");
+Object.keys(THREADS).forEach(k=>thEl.insertAdjacentHTML("beforeend",`<button class="thread" data-t="${k}">${k}</button>`));
+
+/* strati */
+const LAYERS=[["Oggi","Un museo etrusco sotto un palazzo ottocentesco, una villa del potere diventata galleria"],["Anni Trenta","Portaluppi e Andreani: il giardino Serbelloni diventa quartiere"],["Primo Novecento","Il Liberty come manifesto e la fantasia di Berri Meregalli"],["Ottocento","Giù bastioni e Lazzaretto, su le case della nuova borghesia"],["Napoleone e Radetzky","Le ville neoclassiche del potere"],["Settecento","Gli Asburgo chiudono i conventi: nascono i Giardini Pubblici"],["Cinquecento","Orti e conventi tra due cerchie di mura"]];
+document.getElementById("layers").innerHTML=LAYERS.map(([a,b],i)=>`<div class="layer rv" style="--d:${i*90}ms;background:color-mix(in srgb,#ff4f9a ${100-i*(100/6)}%,#3b8df5)"><b>${a}</b>${b}</div>`).join("");
+
+/* ---------- una sezione per volta ---------- */
+const IDS=["intro",...STOPS.map(s=>"s"+s.n),"mappa","finale"];
+const hero=document.getElementById("hero"),prog=document.getElementById("prog"),up=document.getElementById("up");
+let pos=0;
+try{const v=+localStorage.getItem("principe-pos");if(v>0&&v<IDS.length)pos=v}catch(e){}
+
+function show(i){
+  pos=i;
+  IDS.forEach((id,k)=>document.getElementById(id).classList.toggle("on",k===i));
+  hero.hidden=i>0;
+  STOPS.forEach(s=>{const d=document.getElementById("d"+s.n);
+    d.classList.toggle("active",i===s.n);d.classList.toggle("past",i>s.n);});
+  prog.style.width=(i/(IDS.length-1)*100)+"%";
+  if(i>=1&&i<=8){const d=document.getElementById("d"+i);dotsEl.scrollTo({left:d.offsetLeft-dotsEl.clientWidth/2+18,behavior:"smooth"});}
+  window.scrollTo({top:0,behavior:"instant"});
+  try{localStorage.setItem("principe-pos",i)}catch(e){}
+}
+
+/* ---------- interazioni ---------- */
+let curT=null;
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");
+  if(go){const i=IDS.indexOf(go.dataset.go);if(i===pos+1)show(i);return;}
+  if(e.target.closest("[data-restart]")){curT=null;show(0);return;}
+  const th=e.target.closest(".thread");
+  if(th){const t=th.dataset.t;curT=curT===t?null:t;
+    document.querySelectorAll(".thread").forEach(x=>x.classList.toggle("on",x.dataset.t===curT));
+    STOPS.forEach(s=>{const on=!!curT&&s.th.includes(curT);
+      document.getElementById("d"+s.n).classList.toggle("hl",on);document.getElementById("mn"+s.n).classList.toggle("hl",on);});
+    document.getElementById("thinfo").textContent=curT?THREADS[curT]:"";return;}
+  const du=e.target.closest(".duel button");
+  if(du){setDuel(du.dataset.v);try{localStorage.setItem("principe-duel",du.dataset.v)}catch(e){}}
+});
+function setDuel(v){
+  document.querySelectorAll(".duel button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  document.getElementById("duelmsg").textContent=v==="g"?"La tua preferita: Galimberti, la pittura sul muro. Il Principe non si offende.":"La tua preferita: Guazzoni, la scultura sul muro. Il Principe non si offende.";
+}
+try{const v=localStorage.getItem("principe-duel");if(v)setDuel(v)}catch(e){}
+
+/* ---------- movimento ---------- */
+document.querySelectorAll(".facts").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",i*70+"ms")));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+let tick=false;
+addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
+  const y=scrollY;
+  if(pos===0&&y<900)hero.style.setProperty("--sy",y);
+  up.classList.toggle("show",y>700);tick=false;});},{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+show(pos);
+</script>
+</body>
+</html>
