@@ -202,6 +202,10 @@ nav{position:sticky;top:0;z-index:20;background:rgba(27,42,107,.94);backdrop-fil
 @keyframes nudge{50%{transform:translateX(5px)}}
 .wrap .next{margin-top:20px}
 
+/* pulsante tappa precedente */
+.prev{display:block;margin:16px auto 0;border:2px solid var(--a,#3b8df5);background:#fff;color:var(--a,#3b8df5);font:inherit;font-weight:700;font-size:.9rem;padding:8px 20px;border-radius:99px;cursor:pointer;transition:.25s}
+.prev:hover{background:var(--a,#3b8df5);color:#fff}
+
 /* illustrazioni */
 .cb{fill:#3b8df5}.cp{fill:#ff6fae}.cr{fill:#ff4f9a}.cs{fill:#9edcff}.cw{fill:#fff}.cd{fill:#1b2a6b}.cl{fill:#ffd3e6}.ci{fill:#d6eeff}.cg{fill:#ffd166}
 .sp{stroke:#ff6fae;fill:none;stroke-linecap:round}
@@ -250,8 +254,8 @@ nav{position:sticky;top:0;z-index:20;background:rgba(27,42,107,.94);backdrop-fil
     <circle cx="24" cy="54" r="2.5" fill="#fff"/><circle cx="40" cy="54" r="2.5" fill="#ff4f9a"/><circle cx="56" cy="54" r="2.5" fill="#fff"/>
   </svg>
   <h1><em>Passeggiata culturale a tappe</em>Porta Venezia<br>con il Principe</h1>
-  <p>Il Principe compie gli anni e, invece di una torta, vi regala due ore di passeggiata. Scarpe comode, naso all'insù.</p>
-  <div class="pills"><span class="pill">8 tappe</span><span class="pill">circa 2 ore</span><span class="pill">offre il festeggiato 🎂</span></div>
+  <p>Il Principe compie gli anni e, invece di una torta, vi regala una passeggiata. Scarpe comode, naso all'insù.</p>
+  <div class="pills"><span class="pill">8 tappe</span><span class="pill">📅 Sabato 19.12.2026</span></div>
   <svg class="hero-art" id="heroArt" viewBox="0 0 600 200" aria-hidden="true"></svg>
   <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 80 1440 30 V80 H0Z" fill="#eaf6ff"/></svg>
 </header>
@@ -335,7 +339,6 @@ nav{position:sticky;top:0;z-index:20;background:rgba(27,42,107,.94);backdrop-fil
     <div class="card rv" id="mapcard">
       <div class="map-head"><h2 class="sec-title">Otto tappe, <span>un filo rosa</span></h2></div>
       <div id="mapbox"></div>
-      <p class="schema">Schema del percorso, non in scala.</p>
       <div class="kicker" style="margin-top:14px">Fili rossi: tocca un nome</div>
       <div class="threads" id="threads"></div>
       <p id="thinfo"></p>
@@ -356,7 +359,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(27,42,107,.94);backdrop-fil
       <div class="rv"><b>Si lascia trovare</b>Androni, cortili, giardini dietro i cancelli: la bellezza non si mostra, aspetta chi alza lo sguardo.</div>
     </div>
     <div class="q rv">🥂 La domanda del Principe: qual è lo strato che vi ha sorpreso di più?
-      <small>Rispondete a voce, davanti a un aperitivo. Offre il festeggiato, a patto che ricordiate il suo compleanno.</small></div>
+      <small>Rispondete a voce, davanti a un aperitivo.</small></div>
     <div class="end">
       <p>Fatto con 💙💗 per il compleanno del Principe</p>
       <button class="restart" data-restart>↺ Ricomincia dall'inizio</button>
@@ -456,7 +459,9 @@ const band=n=>{const id="bp"+(++bid);return `<svg class="band" height="26" aria-
 
 /* ---------- contenuti ---------- */
 const STOPS=[
-{n:1,t:"Porta Venezia",tag:"La porta che era un ufficio tasse",place:"Piazza Oberdan",q:"Piazza Oberdan",th:["Portaluppi"],
+{n:1,t:"Porta Venezia",tag:"La porta che era un ufficio tasse",
+ prov:["Chi gh'ha minga coo, gh'ha de avegh gamb","Chi non ha testa abbia gambe: oggi userete le gambe"],
+ place:"Piazza Oberdan",q:"Piazza Oberdan",th:["Portaluppi"],
  stats:[["2","caselli gemelli"],["1926","Albergo Diurno"],["1","chiesa del Lazzaretto"]],
  facts:[
   ["🏛️","Cos'è","Due caselli neoclassici gemelli: qui si pagava il dazio su vino, legna e cibo. Una porta contro chi non voleva pagare, non contro gli eserciti."],
@@ -497,7 +502,9 @@ const STOPS=[
   ["🎬","Aneddoto","Angelo Rizzoli avrebbe voluto un cinema proprio nel sottosuolo."]],
  play:["Immaginate","Gli Etruschi stanno sotto, l'Ottocento sopra, e nessuno litiga.","🏺"],paid:"Museo a pagamento: tornate a visitarlo",
  prov:["Tuc ven a taj anca l'ong pe pelai l'ai","Tutto serve, anche l'unghia per sbucciare l'aglio: un palazzo, quattro vite"]},
-{n:5,t:"Villa Reale e Museo di Storia Naturale",tag:"Dove anche il potere finisce in museo",place:"Via Palestro 16",q:"Villa Reale Via Palestro 16",th:[],
+{n:5,t:"Villa Reale e Museo di Storia Naturale",tag:"Dove anche il potere finisce in museo",
+ prov:["Ogni bel gioeugh el dura poc","Ogni bel gioco dura poco: ne sanno qualcosa Napoleone e Radetzky"],
+ place:"Via Palestro 16",q:"Villa Reale Via Palestro 16",th:[],
  stats:[["1790–96","Villa Reale"],["1921","nasce la GAM"],["~100","diorami al Museo"]],
  facts:[
   ["👑","Villa Reale · 1790-96","Di Leopoldo Pollack per il conte Belgiojoso. Poi Murat, Napoleone («Villa Bonaparte»), il viceré Eugenio di Beauharnais e Radetzky, che qui visse e morì."],
@@ -517,7 +524,9 @@ const STOPS=[
   ["🧵","Filo rosso","Planetario, arco, Villa Necchi: Portaluppi vi segue come un buon amico, o un creditore elegante."]],
  play:["Prova pratica","Passate sotto l'arco e ascoltate: il traffico si attutisce. Il Principe garantisce che non è un effetto speciale.","🤫"],
  prov:["Credi minga al santo se non se vedi miracol","Non credere al santo se non vedi il miracolo: provate, e ascoltate"]},
-{n:7,t:"Tre storie in pochi passi",tag:"Liberty, fenicotteri e un orecchio",place:"Via Cappuccini e via Serbelloni",q:"Via Cappuccini 8",th:["Wildt","Mazzucotelli","Andreani"],
+{n:7,t:"Tre storie in pochi passi",tag:"Liberty, fenicotteri e un orecchio",
+ prov:["Ognun el gh'ha el sò gust","Ognuno ha i suoi gusti: c'è chi sceglie i fenicotteri in giardino"],
+ place:"Via Cappuccini e via Serbelloni",q:"Via Cappuccini 8",th:["Wildt","Mazzucotelli","Andreani"],
  stats:[["1911–13","Berri Meregalli"],["1930","l'orecchio di Wildt"],["rosa","grazie ai crostacei"]],
  lead:"Il quartiere si racconta dai dettagli: un androne scolpito, un giardino con animali esotici, un citofono a forma di orecchio.",
  subs:[
@@ -536,7 +545,9 @@ const STOPS=[
     ["👂","Da cercare","Un orecchio di bronzo vicino al portone: era un citofono, forse il primo di Milano. Opera di Adolfo Wildt (1930)."],
     ["🏛️","Il palazzo","Aldo Andreani, 1924-27: angolo convesso-concavo e pietra lasciata in parte grezza di proposito."]],
    play:["Rito","Sussurrate un desiderio all'orecchio e si avvera. Funziona meglio se non lo dite a nessuno. Il Principe ha già dato.","🤐"]}]},
-{n:8,t:"Il gran finale",tag:"Da giardino nobiliare a quartiere",place:"Via Melegari e via Mozart",q:"Via Mozart 14",th:["Portaluppi","Wildt","Andreani"],
+{n:8,t:"Il gran finale",tag:"Da giardino nobiliare a quartiere",
+ prov:["Chi la dura la vinc","Chi dura vince: siete arrivati fin qui"],
+ place:"Via Melegari e via Mozart",q:"Via Mozart 14",th:["Portaluppi","Wildt","Andreani"],
  stats:[["1932–35","Villa Necchi"],["2001","il dono al FAI"],["2008","casa-museo"]],
  lead:"Un solo racconto: un giardino nobiliare trasformato in quartiere. Andreani lo lottizza, Portaluppi ne raccoglie l'eredità.",
  subs:[
@@ -578,6 +589,8 @@ STOPS.forEach(s=>{
   const subs=(s.subs||[]).map(b=>`<div class="sub rv"><div class="sub-h"><div class="letter">${b.l}</div><div><h4>${b.t}</h4><a class="loc2" href="${maps(b.q)}" target="_blank" rel="noopener">📍 ${b.a}</a></div><div class="sub-art">${SUBMED[s.n+b.l]}</div></div>${factsH(b.facts)}${playH(b.play)}${b.paid?`<span class="paid">${b.paid}</span>`:""}</div>`).join("");
   const nxt=STOPS[s.n];
   const na=s.n%2?"#ff4f9a":"#3b8df5";
+  const prv=s.n===1?"intro":"s"+(s.n-1);
+  const prvLabel=s.n===1?"Torna all'introduzione":`Tappa precedente · ${s.n-1}`;
   const nextBtn=nxt
     ?`<button class="next rv" data-go="s${nxt.n}" style="--na:${na}"><span><small>Prossima tappa · ${nxt.n}</small>${nxt.t}</span><span class="ar">→</span></button>`
     :`<button class="next rv" data-go="mappa" style="--na:${na}"><span><small>Ultimo passo</small>Una sorpresa vi aspetta</span><span class="ar">→</span></button>`;
@@ -598,6 +611,7 @@ STOPS.forEach(s=>{
         ${subs}
         ${band(s.n)}
         ${nextBtn}
+        <button class="prev" data-go="${prv}">← ${prvLabel}</button>
       </div>
     </div>
   </section>`);
@@ -650,7 +664,7 @@ function show(i){
 let curT=null;
 document.addEventListener("click",e=>{
   const go=e.target.closest("[data-go]");
-  if(go){const i=IDS.indexOf(go.dataset.go);if(i===pos+1)show(i);return;}
+  if(go){const i=IDS.indexOf(go.dataset.go);if(i===pos+1||i===pos-1)show(i);return;}
   if(e.target.closest("[data-restart]")){curT=null;show(0);return;}
   const th=e.target.closest(".thread");
   if(th){const t=th.dataset.t;curT=curT===t?null:t;
